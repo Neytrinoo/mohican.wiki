@@ -22,16 +22,15 @@ block1_name <some_settings> {
 # Пример config-файла
 
 ```
-count_workflows: 5;
-access_log: /var/log/access_log.log;
-
 http {
+    count_workflows: 5;
+    access_log: /var/log/access_log.log;
     error_log: /var/log/error_log.log;
 
     server {
         listen: 80;
         root: /data;
-        access_log: /var/log/acces_server1_log.log;
+        access_log: /var/log/access_server1_log.log;
 
         location = /ipad_pro.html {
             root: /apple/ipads;
@@ -72,3 +71,5 @@ http {
 * error_log
 
 4) Блоков ```access_log``` и ```error_log``` может и не быть
+
+5) Файл всегда начинается с блока http, чтобы подчеркнуть, что у нас http-веб-сервер

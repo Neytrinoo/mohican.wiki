@@ -70,3 +70,5 @@ http {
 * count_workflows
 * access_log
 * error_log
+
+4) Блоков ```access_log``` и ```error_log``` может и не быть

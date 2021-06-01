@@ -23,29 +23,29 @@ block1_name <some_settings> {
 
 ```
 http {
-    count_workflows: 5;
-    access_log: /var/log/access_log.log;
-    error_log: /var/log/error_log.log;
+    count_workflows: 8;
+
+    access_log: access.log;
+    error_log: error.log;
 
     server {
         listen: 80;
-        root: /data;
-        access_log: /var/log/access_server1_log.log;
+        servername: 127.0.0.1;
+        root: /;
 
-        location = /ipad_pro.html {
-            root: /apple/ipads;
+        location ~ /[\s\S]+.html {
+            root: /html;
         }
 
-        location ^~ /sales/ {
-            add_root: /sales;
+        location ~ /[\s\S]+.css {
+            root: /css;
         }
 
-        location ~ /iphone[0-9].html {
-            root: /apple/iphones;
+        location ~ /[\s\S]+.(jpg|png) {
         }
 
-        location *= /imac_pro.html {
-            root: /apple/ipad_pro;
+        location = /about.html {
+            root: /main_page;
         }
     }
 }
